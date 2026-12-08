@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KOPMA Performance Evaluation System 2026/2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --w950:#2b0610;--w900:#4a0a1a;--w800:#650f26;--w700:#7f1631;--w600:#9c2140;
+  --gold:#c6a15b;--gold-d:#9a7a35;--gold-l:#e8d3a2;
+  --ivory:#fbf6ee;--paper:#fffdf9;--ink:#2a1218;--muted:#7a5b62;--line:#e7d9c6;--edge:#d9c8b0;
+  --serif:'Cormorant Garamond','Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 var(--sans);color:var(--ink);
+  background:
+    radial-gradient(1100px 520px at 50% -8%,rgba(127,22,49,.12),transparent 62%),
+    radial-gradient(800px 400px at 100% 100%,rgba(198,161,91,.14),transparent 60%),
+    var(--ivory);
+  min-height:100vh;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:980px;margin:auto;padding:28px 20px 56px}
+h1,h2,h3{font-family:var(--serif);color:var(--w900);font-weight:600;line-height:1.15;margin:0 0 .5em}
+h2{font-size:1.95rem}h3{font-size:1.4rem;color:var(--w700)}
+p{margin:.4em 0 .8em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* kartu */
+.c{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:26px 28px;margin:16px 0;
+  box-shadow:0 18px 34px -24px rgba(74,10,26,.45)}
+.c::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;border-radius:6px 6px 0 0;
+  background:linear-gradient(90deg,var(--w800),var(--gold) 50%,var(--w800))}
+
+/* tombol */
+button{font:500 .95rem/1 var(--sans);letter-spacing:.03em;background:var(--w800);color:var(--gold-l);border:1px solid var(--w900);
+  border-radius:3px;padding:13px 24px;margin:4px 8px 4px 0;cursor:pointer;
+  box-shadow:inset 0 -2px 0 rgba(198,161,91,.55);transition:background .2s,transform .2s}
+button:hover{background:var(--w700)}button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+button.s{background:transparent;color:var(--w800);border:1px solid var(--w800);box-shadow:none}
+button.s:hover{background:rgba(127,22,49,.08)}
+
+/* input */
+select,input,textarea{width:100%;padding:12px 14px;border:1px solid var(--edge);border-radius:3px;font:inherit;color:var(--ink);
+  background:var(--paper);margin:6px 0 14px;transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus,textarea:focus{outline:0;border-color:var(--w600);box-shadow:0 0 0 3px rgba(156,33,64,.16)}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237f1631' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center}
+label.ta{display:block;font-weight:500;color:var(--w800);margin-top:6px}
+label.ta textarea{font-weight:400;color:var(--ink)}
+
+/* hero beranda */
+.hero{position:relative;overflow:hidden;text-align:center;color:var(--ivory);border-radius:6px;margin:8px 0 22px;padding:56px 28px 48px;
+  background:
+    radial-gradient(520px 260px at 50% 0%,rgba(198,161,91,.22),transparent 70%),
+    repeating-linear-gradient(45deg,rgba(198,161,91,.06) 0 1px,transparent 1px 16px),
+    linear-gradient(160deg,var(--w950),var(--w800) 62%,#7a1630);
+  box-shadow:0 30px 50px -30px rgba(43,6,16,.85);animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero::before,.hero::after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(198,161,91,.6)}
+.hero::before{inset:12px}.hero::after{inset:19px;border-color:rgba(198,161,91,.25)}
+.hero>*{position:relative}
+.logo{width:116px;height:116px;margin:0 auto 22px;border-radius:50%;background:var(--ivory);display:grid;place-items:center;
+  border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(198,161,91,.18),0 14px 28px -10px rgba(0,0,0,.55)}
+.logo img{width:auto;height:84px;display:block}
+.hero h1{color:var(--ivory);font-size:clamp(2.1rem,6vw,3.6rem);letter-spacing:.01em;margin:0 auto;max-width:15em}
+.per{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px auto 18px;color:var(--gold);
+  font:italic 600 1.5rem/1 var(--serif);letter-spacing:.14em}
+.per i{display:block;width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.per i:last-child{transform:scaleX(-1)}
+.hero p{max-width:34em;margin:0 auto 24px;color:rgba(251,246,238,.82)}
+.hero .warn{background:rgba(255,255,255,.08);border-left:3px solid var(--gold);padding:10px 14px;text-align:left;color:var(--gold-l);font-size:.92rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero button{margin:0;background:linear-gradient(180deg,#ddbd7b,#b8923a);color:var(--w950);border-color:#a8832f;font-weight:600;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.hero button:hover{background:linear-gradient(180deg,#e8cb8f,#c4a04a)}
+.hero button.s{background:transparent;color:var(--gold-l);border-color:rgba(198,161,91,.7);box-shadow:none}
+.hero button.s:hover{background:rgba(198,161,91,.12)}
+
+/* petunjuk */
+.steps{list-style:none;margin:14px 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.steps li{border-top:1px solid var(--gold);padding-top:12px}
+.steps b{display:block;font:600 2.1rem/1 var(--serif);color:var(--gold-d);margin-bottom:6px}
+.steps span{color:var(--muted);font-size:.95rem}
+.note{display:flex;gap:12px;align-items:flex-start;margin:6px 0 0;padding:14px 16px;border-radius:4px;color:var(--w800);
+  background:linear-gradient(90deg,rgba(127,22,49,.08),rgba(198,161,91,.12));border-left:3px solid var(--w700);font-size:.94rem}
+.note svg{flex:none;margin-top:3px}
+
+/* pilihan evaluasi */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.opt{display:flex;flex-direction:column;margin:0;min-height:230px}
+.opt p{flex:1;color:var(--muted)}
+.opt button{align-self:flex-start;margin:6px 0 0}
+.opt.dark{border-color:var(--w900);color:var(--ivory);
+  background:repeating-linear-gradient(45deg,rgba(198,161,91,.06) 0 1px,transparent 1px 14px),linear-gradient(160deg,var(--w950),var(--w700))}
+.opt.dark h2{color:var(--ivory)}.opt.dark p{color:rgba(251,246,238,.8)}
+.opt.dark button{background:linear-gradient(180deg,#ddbd7b,#b8923a);color:var(--w950);border-color:#a8832f;font-weight:600;box-shadow:none}
+.opt:not(.dark){border-color:var(--gold);background:linear-gradient(180deg,#fffaf0,var(--paper))}
+
+/* form bertahap */
+.prog{margin:4px 0 6px}
+progress{display:block;width:100%;height:5px;appearance:none;-webkit-appearance:none;border:0;border-radius:3px;background:var(--line);overflow:hidden}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:linear-gradient(90deg,var(--w700),var(--gold));transition:width .4s}
+progress::-moz-progress-bar{background:linear-gradient(90deg,var(--w700),var(--gold))}
+.prog small{display:block;margin-top:6px;color:var(--muted);font-size:.88rem}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;padding-bottom:4px}
+.q p{margin:0 0 10px}
+.q p b{font:600 1.35rem/1 var(--serif);color:var(--gold-d);margin-right:.6em}
+.r{display:flex;flex-wrap:wrap;gap:6px}
+.r label{position:relative;min-width:50px;text-align:center;border:1px solid var(--edge);border-radius:3px;padding:8px 14px;margin:0;
+  background:var(--paper);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.r label:hover{border-color:var(--w600)}
+.r input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.r label:has(input:checked){background:var(--w800);border-color:var(--w900);color:var(--gold-l);font-weight:500;box-shadow:inset 0 -2px 0 var(--gold)}
+.r label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+
+/* selesai */
+.done{text-align:center;padding:44px 28px}
+.done svg{display:block;margin:0 auto 14px}
+
+/* dashboard */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 20px}
+.bar select{width:auto;min-width:190px;margin:0 4px 0 0}.bar button{margin:0}
+.stats{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:14px;margin:0 0 18px}
+.t{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px;box-shadow:0 14px 28px -22px rgba(74,10,26,.5)}
+.t span{display:block;font-size:.88rem;color:var(--muted)}
+.t strong{display:block;font:600 2.3rem/1.1 var(--serif);color:var(--w700);margin-top:4px}
+.t.big{background:linear-gradient(160deg,var(--w950),var(--w700));border-color:var(--w900)}
+.t.big span{color:var(--gold-l)}.t.big strong{color:var(--gold);font-size:3.2rem}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th{background:var(--w900);color:var(--gold-l);font-weight:500;letter-spacing:.02em}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+tbody tr:nth-child(even) td,tr:nth-child(even) td{background:rgba(198,161,91,.08)}
+.x{overflow-x:auto}
+.cm{margin:0 0 12px;padding:6px 0 6px 16px;border-left:2px solid var(--gold)}
+.cm small{display:block;color:var(--gold-d);font-size:.8rem}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:720px){
+  .c{padding:22px 18px}.hero{padding:44px 18px 38px}
+  .stats{grid-template-columns:1fr 1fr}.t.big{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.hero{animation:none}*{transition:none!important}}
+@media print{body{background:#fff}button,select,.bar{display:none}.c,.t{break-inside:avoid;box-shadow:none}}
+</style></head><body><main id="app">Memuat…</main><script>
+const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const API_URL=''; // TEMPEL URL Web App Apps Script (berakhiran /exec) di antara tanda kutip
+async function run(fn,arg){if(!API_URL)throw new Error('Belum terhubung ke Google Sheets. Isi API_URL.');const r=await(await fetch(API_URL,{method:'POST',body:JSON.stringify({fn,arg})})).json();if(r.error)throw new Error(r.error);return r.data}
+const LOGO='<img alt="Logo KOPMA" width="72" src="data:image/png;base64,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">';
+const opts=a=>a.map(x=>'<option>'+x+'</option>').join('');
+const BIDANG=['ADMINHUM','PSDA','Keuangan','Pengembangan Teknologi','Personalia','Usaha','Media Kreatif'];
+const Q={
+KETUM:{label:'Ketua Umum',a:{
+'Kepemimpinan dan Koordinasi':['mengoordinasikan seluruh bidang secara efektif','menjadi pusat koordinasi yang mudah dihubungi','memberi arahan yang jelas melalui Kepala Bidang','memastikan program antarbidang berjalan selaras','menjalankan koordinasi sesuai alur Staf, Kepala Bidang, Ketua Umum'],
+'Keputusan dan Penyelesaian Masalah':['mengambil keputusan operasional secara tepat waktu','melibatkan bidang terkait dalam pengambilan keputusan','mempertimbangkan data dan masukan sebelum memutuskan','menyelesaikan kendala organisasi dengan solusi yang jelas','mempertimbangkan rekomendasi Pengawas tanpa mengabaikan pendapat bidang'],
+'Komunikasi dan Hubungan dengan Pengawas':['menjadi penghubung antara pengurus dan Pengawas','menyampaikan informasi perkembangan organisasi kepada Pengawas','menerima saran Pengawas secara terbuka','meneruskan rekomendasi Pengawas kepada bidang terkait dengan jelas','menjaga komunikasi yang profesional dan saling menghargai'],
+'Akuntabilitas dan Tindak Lanjut':['menindaklanjuti rekomendasi Pengawas','memantau penyelesaian hasil rapat evaluasi','menyampaikan capaian dan kendala secara transparan','bertanggung jawab atas keputusan yang diambil','memastikan program sesuai AD/ART dan keputusan rapat anggota']}},
+PENGAWAS:{label:'Pengawas',a:{
+'Kepengurusan dan Program Kerja':['mengawasi jalannya kepengurusan secara konsisten','memantau kesesuaian program kerja dengan rencana dan tujuan','memeriksa kesesuaian program dengan AD/ART dan keputusan rapat anggota','menyampaikan rekomendasi program melalui Ketua Umum','menghormati keputusan operasional Ketua Umum dan bidang terkait'],
+'Monitoring Rapat dan Kegiatan':['menghadiri rapat pengurus sesuai kebutuhan','memantau pelaksanaan kegiatan pengurus','memantau koordinasi dalam pelaksanaan program','memberi saran dalam forum tanpa mengambil alih keputusan','menyampaikan hasil monitoring kepada Ketua Umum'],
+'Evaluasi Kinerja Kepengurusan':['melaksanakan evaluasi berkala, termasuk triwulan','menilai capaian program dengan kriteria yang jelas','mengidentifikasi kendala secara objektif','memberi masukan perbaikan yang dapat diterapkan','menyampaikan penilaian kinerja (KPI) secara transparan'],
+'Keuangan, Administrasi, Operasional':['mengawasi pengelolaan keuangan secara berkala','mengawasi ketertiban administrasi','mengawasi operasional sesuai SOP dan ketentuan','melaksanakan audit keuangan dan operasional secara objektif','menyampaikan temuan dan rekomendasi audit kepada Ketua Umum'],
+'Aspirasi dan Rekomendasi':['menyediakan ruang aspirasi bagi anggota dan pengurus','menjaga kerahasiaan penyampai aspirasi','menampung kritik dan saran tanpa memihak','menyalurkan rekomendasi kepada Ketua Umum','menyampaikan perkembangan tindak lanjut aspirasi']}}};
+const OPEN=['Apa hal yang sudah berjalan dengan baik?','Apa hal yang perlu diperbaiki?','Apa kritik dan saran untuk periode berikutnya?','Rekomendasi konkret untuk meningkatkan kinerja organisasi'];
+
+const C={BIDANG,Q,OPEN};
+let F,token,D,charts=[];
+function show(h){app.innerHTML=h;scrollTo(0,0)}
+function home(){show(`<section class="hero"><div class="logo">${LOGO}</div><h1>KOPMA Performance Evaluation System</h1><div class="per"><i></i><span>2026/2027</span><i></i></div><p>Evaluasi kinerja Ketua Umum dan Pengawas KOPMA UPN “Veteran” Yogyakarta sebagai bahan perbaikan organisasi.</p>${API_URL?'':'<p class="warn">Belum terhubung ke Google Sheets. Jawaban belum bisa disimpan.</p>'}<div class="cta"><button onclick="pick()">Mulai Evaluasi</button><button class="s" onclick="admin()">Admin</button></div></section><div class="c"><h2>Petunjuk</h2><ol class="steps"><li><b>I</b><span>Pilih jenis evaluasi.</span></li><li><b>II</b><span>Nilai setiap indikator: 1 Sangat Kurang, 2 Kurang, 3 Cukup, 4 Baik, 5 Sangat Baik, atau N/A bila tidak dapat menilai.</span></li><li><b>III</b><span>Tulis masukan, lalu kirim.</span></li></ol><p class="note"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><rect x="1.5" y="7.5" width="13" height="9" rx="1.5" fill="none" stroke="#7f1631" stroke-width="1.5"/><path d="M4.5 7.5V5a3.5 3.5 0 017 0v2.5" fill="none" stroke="#7f1631" stroke-width="1.5"/></svg><span>Nama tidak diminta atau disimpan. Jawaban hanya dibaca admin. Hindari menulis identitas pada komentar.</span></p></div>`)}
+function pick(){show('<h2>Pilih Evaluasi</h2><div class="grid">'+[['KETUM','Kepemimpinan, koordinasi, komunikasi, pengambilan keputusan, dan akuntabilitas.'],['PENGAWAS','Pengawasan, monitoring, evaluasi, keuangan dan administrasi, serta aspirasi dan rekomendasi.']].map(([k,d],i)=>`<div class="c opt${i?'':' dark'}"><h2>Evaluasi ${C.Q[k].label}</h2><p>${d}</p><button onclick="start('${k}')">Isi Evaluasi</button></div>`).join('')+'</div><button class="s" onclick="home()">Kembali</button>')}
+function start(k){F={id:crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2),jenis:k,bidang:'',skor:{},open:['','','',''],step:0};form()}
+function form(){const A=Object.entries(C.Q[F.jenis].a),n=A.length+2,s=F.step;let h=`<h2>Evaluasi ${C.Q[F.jenis].label}</h2><div class="prog"><progress max="${n}" value="${s+1}"></progress><small>Langkah ${s+1} dari ${n}</small></div><div class="c">`;
+if(!s)h+='<p>Skala: 1 Sangat Kurang, 2 Kurang, 3 Cukup, 4 Baik, 5 Sangat Baik, N/A Tidak Dapat Menilai.</p>'+(F.jenis==='PENGAWAS'?`Jabatan/bidang Anda<select onchange="F.bidang=this.value"><option value="">Pilih…</option>${opts(['Ketua Umum',...C.BIDANG,'Anggota'])}</select>`:'');
+else if(s<n-1){const[a,q]=A[s-1];h+=`<h3>${a}</h3>`+q.map((t,j)=>{const c=s+'.'+(j+1);return `<div class="q"><p><b>${j+1}</b>${C.Q[F.jenis].label} ${t}.</p><div class="r">`+['1','2','3','4','5','N/A'].map(v=>`<label><input type="radio" name="${c}" ${F.skor[c]===v?'checked':''} onchange="F.skor['${c}']='${v}'">${v}</label>`).join('')+'</div></div>'}).join('')}
+else h+=C.OPEN.map((t,i)=>`<label class="ta">${t}<textarea rows="3" maxlength="2000" oninput="F.open[${i}]=this.value">${esc(F.open[i])}</textarea></label>`).join('');
+show(h+`</div><button class="s" onclick="${s?'F.step--;form()':'pick()'}">Sebelumnya</button>`+(s<n-1?'<button onclick="next()">Selanjutnya</button>':'<button id="send" onclick="send()">Kirim Evaluasi</button>'));
+if(!s&&$('select'))$('select').value=F.bidang}
+function next(){const s=F.step;if(!s&&F.jenis==='PENGAWAS'&&!F.bidang)return alert('Pilih jabatan/bidang dahulu.');if(s&&[1,2,3,4,5].some(j=>!F.skor[s+'.'+j]))return alert('Nilai semua indikator (boleh N/A).');F.step++;form()}
+async function send(){const b=$('#send');b.disabled=true;b.textContent='Mengirim…';try{await run('submitEval',F);show('<div class="c done"><svg width="60" height="60" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#c6a15b" stroke-width="1.5"/><circle cx="24" cy="24" r="17" fill="#7f1631"/><path d="M16 24.5l5.5 5.5L32.5 18" fill="none" stroke="#e8d3a2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Evaluasi telah tersimpan</h2><p>Terima kasih atas masukan Anda.</p><button onclick="home()">Beranda</button></div>')}catch(e){alert(e.message);b.disabled=false;b.textContent='Kirim Evaluasi'}}
+function admin(){show('<div class="c"><h2>Login Admin</h2><input id="pw" type="password" placeholder="Kata sandi"><button onclick="signin()">Masuk</button><button class="s" onclick="home()">Kembali</button></div>')}
+async function signin(){try{token=await run('login',$('#pw').value);await load()}catch(e){alert(e.message)}}
+async function load(k='KETUM'){try{D=await run('getData',token)}catch(e){return alert(e.message)}dash(k)}
+const num=v=>v===''?'–':Number(v).toFixed(2),val=v=>v===''?null:v;
+const rows=k=>D[k].rekap.filter(r=>r[0]!=='NILAI AKHIR'),fin=k=>D[k].rekap.find(r=>r[0]==='NILAI AKHIR');
+let cur='KETUM';
+function dash(k){cur=k;const J=['KETUM','PENGAWAS'],t=fin(k),n=J.map(j=>fin(j)[1]),v=J.map(j=>fin(j)[5]).filter(x=>x!=='');
+show(`<h2>Dashboard Evaluasi</h2><div class="bar"><select id="fk" onchange="dash(this.value)"><option value="KETUM">Ketua Umum</option><option value="PENGAWAS">Pengawas</option></select><button onclick="load(cur)">Muat data terbaru</button><button class="s" onclick="csv()">Unduh CSV</button><button class="s" onclick="print()">Cetak</button><button class="s" onclick="token='';home()">Keluar</button></div>
+<div class="stats"><div class="t big"><span>Rata-rata nilai keseluruhan</span><strong>${v.length?num(v.reduce((x,y)=>x+y)/v.length):'–'}</strong></div><div class="t"><span>Total pengisian</span><strong>${n[0]+n[1]}</strong></div><div class="t"><span>Ketua Umum</span><strong>${n[0]}</strong></div><div class="t"><span>Pengawas</span><strong>${n[1]}</strong></div></div>
+<div class="c x"><h3>${C.Q[k].label}: ${num(t[5])} ${t[6]} (${t[1]} responden)</h3><table><tr><th>Aspek</th><th>Valid</th><th>Skor</th><th>Rata-rata</th><th>Persentase</th><th>Kategori</th></tr>${rows(k).map(r=>`<tr><td>${r[0]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${num(r[4])}</td><td>${num(r[5])}%</td><td>${r[6]}</td></tr>`).join('')}</table></div>
+<div class="grid">${[1,2,3,4].map(i=>`<div class="c"><canvas id="g${i}" height="220"></canvas></div>`).join('')}</div>
+<div class="c"><h3>Kritik dan Saran</h3>${D[k].komentar.map(r=>`<blockquote class="cm"><small>${r[0]}</small>${esc(r[1])}</blockquote>`).join('')||'Belum ada.'}</div>`);
+$('#fk').value=k;
+charts.forEach(c=>c.destroy());charts=[];
+if(!window.Chart)return;Chart.defaults.font.family="'Jost',system-ui,sans-serif";Chart.defaults.color='#5a3a42';Chart.defaults.borderColor='rgba(107,18,38,.12)';
+const draw=(i,title,labels,data,max)=>charts.push(new Chart($('#g'+i),{type:'bar',data:{labels,datasets:[{data,backgroundColor:['#6b1226','#c6a15b','#9c2140','#9a7a35','#4a0a1a'],borderRadius:3}]},options:{plugins:{legend:{display:false},title:{display:true,text:title}},scales:{y:{beginAtZero:true,max}}}}));
+J.forEach((j,i)=>draw(i+1,'Nilai '+C.Q[j].label+' per aspek',rows(j).map(r=>r[0]),rows(j).map(r=>val(r[5])),100));
+const L=J.map(j=>C.Q[j].label);
+draw(3,'Nilai akhir',L,J.map(j=>val(fin(j)[5])),100);draw(4,'Jumlah responden',L,n)}
+function csv(){const t=[['Aspek','Responden','Valid','Akumulasi','Rata-rata','Persentase','Kategori'],...D[cur].rekap].map(r=>r.map(x=>'"'+x+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download=`rekap-${cur}.csv`;a.click()}
+home();
+</script></body></html>
